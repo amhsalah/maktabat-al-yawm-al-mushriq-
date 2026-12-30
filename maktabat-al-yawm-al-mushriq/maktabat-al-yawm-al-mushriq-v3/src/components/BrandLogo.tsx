@@ -36,15 +36,10 @@ export const BrandLogo: React.FC<LogoProps> = ({ compact = false, light = true }
 
       {!compact && (
         <div className="leading-tight text-right">
-          <div
-            style={{ fontFamily: "'Aref Ruqaa', 'Cairo', serif" }}
-            className={`font-bold text-xl sm:text-2xl tracking-normal ${
-              light ? 'text-white' : 'text-[#132A4A]'
-            }`}
-          >
+          <div className={`font-extrabold text-lg sm:text-xl ${light ? 'text-white' : 'text-[#132A4A]'}`}>
             اليوم المشرق
           </div>
-          <div className="text-xs font-semibold text-[#D49B35] mt-0.5">
+          <div className="text-xs font-semibold text-[#D49B35]">
             مكتبة وقرطاسية • المدينة المنورة
           </div>
         </div>
