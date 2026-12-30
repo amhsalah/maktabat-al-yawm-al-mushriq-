@@ -9,8 +9,8 @@ export const BrandLogo: React.FC<LogoProps> = ({ compact = false, light = true }
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="flex items-center gap-3 select-none">
-      <div className="relative w-11 h-11 rounded-2xl bg-[#0B192E] border border-[#D49B35]/60 flex items-center justify-center shadow-lg shrink-0 overflow-hidden">
+    <div className="flex items-center gap-3.5 select-none">
+      <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0B192E] border border-[#D49B35]/70 flex items-center justify-center shadow-lg shrink-0 overflow-hidden">
         {!imgError ? (
           <img
             src="./assets/logo.png"
@@ -19,7 +19,7 @@ export const BrandLogo: React.FC<LogoProps> = ({ compact = false, light = true }
             className="w-full h-full object-contain bg-white/95 p-1"
           />
         ) : (
-          <svg viewBox="0 0 64 64" className="w-7 h-7" width="28" height="28" aria-hidden="true">
+          <svg viewBox="0 0 64 64" className="w-9 h-9" width="36" height="36" aria-hidden="true">
             <path
               d="M12 48 C22 40, 32 40, 32 48 C32 40, 42 40, 52 48"
               fill="none"
@@ -36,10 +36,10 @@ export const BrandLogo: React.FC<LogoProps> = ({ compact = false, light = true }
 
       {!compact && (
         <div className="leading-tight text-right">
-          <div className={`font-extrabold text-base sm:text-lg ${light ? 'text-white' : 'text-[#132A4A]'}`}>
+          <div className={`font-extrabold text-lg sm:text-xl ${light ? 'text-white' : 'text-[#132A4A]'}`}>
             اليوم المشرق
           </div>
-          <div className="text-[11px] font-semibold text-[#D49B35]">
+          <div className="text-xs font-semibold text-[#D49B35]">
             مكتبة وقرطاسية • المدينة المنورة
           </div>
         </div>
