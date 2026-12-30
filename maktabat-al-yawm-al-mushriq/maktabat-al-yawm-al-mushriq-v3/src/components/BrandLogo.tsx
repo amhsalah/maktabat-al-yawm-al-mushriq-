@@ -10,16 +10,16 @@ export const BrandLogo: React.FC<LogoProps> = ({ compact = false, light = true }
 
   return (
     <div className="flex items-center gap-3.5 select-none">
-      <div className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl bg-[#F6EFE2] border-2 border-[#D49B35]/85 flex items-center justify-center shadow-lg shrink-0 overflow-hidden p-1.5">
+      <div className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl bg-[#F6EFE2] border-2 border-[#D49B35]/85 flex items-center justify-center shadow-lg shrink-0 overflow-hidden p-0.5">
         {!imgError ? (
           <img
             src="./assets/logo.png"
             alt="شعار مكتبة اليوم المشرق"
             onError={() => setImgError(true)}
-            className="w-full h-full object-contain"
+            className="w-full h-full object-contain scale-125 transition-transform duration-300"
           />
         ) : (
-          <svg viewBox="0 0 64 64" className="w-11 h-11" width="44" height="44" aria-hidden="true">
+          <svg viewBox="0 0 64 64" className="w-12 h-12 scale-110" width="48" height="48" aria-hidden="true">
             <path
               d="M12 48 C22 40, 32 40, 32 48 C32 40, 42 40, 52 48"
               fill="none"
