@@ -10,26 +10,26 @@ export const BrandLogo: React.FC<LogoProps> = ({ compact = false, light = true }
 
   return (
     <div className="flex items-center gap-3.5 select-none">
-      <div className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl bg-[#0B192E] border-2 border-[#D49B35]/80 flex items-center justify-center shadow-lg shrink-0 overflow-hidden">
+      <div className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl bg-[#F6EFE2] border-2 border-[#D49B35]/85 flex items-center justify-center shadow-lg shrink-0 overflow-hidden p-1.5">
         {!imgError ? (
           <img
             src="./assets/logo.png"
             alt="شعار مكتبة اليوم المشرق"
             onError={() => setImgError(true)}
-            className="w-full h-full object-contain bg-white/95 p-1.5"
+            className="w-full h-full object-contain"
           />
         ) : (
           <svg viewBox="0 0 64 64" className="w-11 h-11" width="44" height="44" aria-hidden="true">
             <path
               d="M12 48 C22 40, 32 40, 32 48 C32 40, 42 40, 52 48"
               fill="none"
-              stroke="#F0C76B"
+              stroke="#D49B35"
               strokeWidth="3"
               strokeLinecap="round"
             />
-            <path d="M32 10 L32 44" stroke="#D49B35" strokeWidth="3.5" strokeLinecap="round" />
-            <path d="M26 36 L32 48 L38 36 Z" fill="#F0C76B" />
-            <circle cx="32" cy="14" r="4" fill="#F0C76B" />
+            <path d="M32 10 L32 44" stroke="#132A4A" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M26 36 L32 48 L38 36 Z" fill="#D49B35" />
+            <circle cx="32" cy="14" r="4" fill="#132A4A" />
           </svg>
         )}
       </div>
