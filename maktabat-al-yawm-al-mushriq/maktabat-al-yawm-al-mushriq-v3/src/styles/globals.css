@@ -3,151 +3,69 @@
 @tailwind utilities;
 
 :root {
-  --mushriq-navy: #132a4a;
-  --mushriq-navy-dark: #0b192e;
-  --mushriq-gold: #d49b35;
-  --mushriq-gold-light: #f0c76b;
+  --brand-navy: #132A4A;
+  --brand-navy-dark: #0B192E;
+  --brand-gold: #D49B35;
+  --brand-gold-light: #F0C76B;
+  --brand-surface: #F6F7FA;
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    direction: rtl;
+  }
 
-svg {
-  max-width: 100%;
-  height: auto;
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-.animate-float-slow {
-  animation: floatSlow 4.5s var(--ease-lux) infinite;
-}
-
-.product-card {
-  position: relative;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid rgba(19, 42, 74, 0.1);
-  overflow: hidden;
-  transform: translateY(0);
-  opacity: 1;
-  transition:
-    transform 0.35s var(--ease-lux),
-    box-shadow 0.35s var(--ease-lux),
-    border-color 0.35s var(--ease-lux);
-}
-
-.product-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(212, 155, 53, 0.72);
-  box-shadow:
-    0 22px 42px -16px rgba(19, 42, 74, 0.25),
-    0 0 0 1px rgba(212, 155, 53, 0.25);
-}
-
-.product-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(240, 199, 107, 0.18) 50%,
-    transparent 65%
-  );
-  transform: translateX(120%);
-  transition: transform 0.85s var(--ease-lux);
-}
-
-.product-card:hover::after {
-  transform: translateX(-120%);
-}
-
-.product-media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: radial-gradient(circle at 50% 35%, #f8fafc, #e6edf5);
-  overflow: hidden;
-}
-
-.product-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.55s var(--ease-lux), opacity 0.35s ease;
-}
-
-.product-media img.secondary-img {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-
-.product-card:hover .product-media img.primary-img {
-  opacity: 0;
-  transform: scale(1.06);
-}
-
-.product-card:hover .product-media img.secondary-img {
-  opacity: 1;
-  transform: scale(1.05);
-}
-
-.product-quick-actions {
-  position: absolute;
-  inset-inline: 10px;
-  bottom: 10px;
-  z-index: 3;
-  display: flex;
-  gap: 8px;
-  transform: translateY(14px);
-  opacity: 0;
-  transition: all 0.32s var(--ease-lux);
-}
-
-.product-card:hover .product-quick-actions,
-.product-card:focus-within .product-quick-actions {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .product-quick-actions {
-    transform: none;
-    opacity: 1;
+  body {
+    font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    background-color: var(--brand-surface);
+    color: var(--brand-navy);
   }
 }
 
-.qr-pattern {
-  background-image:
-    linear-gradient(45deg, #132A4A 25%, transparent 25%),
-    linear-gradient(-45deg, #132A4A 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #132A4A 75%),
-    linear-gradient(-45deg, transparent 75%, #132A4A 75%);
-  background-size: 16px 16px;
-  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+@keyframes splashPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(8px);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.03) translateY(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+  }
 }
 
-@media print {
-  header, .no-print, .cart-drawer, .modal-backdrop { display: none !important; }
-  body { background: #fff !important; }
+.splash-logo-anim {
+  animation: splashPulse 2.8s var(--ease-lux) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-card,
-  .product-card::after,
-  .product-media img,
-  .product-quick-actions,
-  .animate-float-slow {
-    transition: none !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .splash-logo-anim,
+  .animate-spin,
+  .animate-ping {
     animation: none !important;
-    transform: none !important;
-    opacity: 1 !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #132A4A !important;
   }
 }
