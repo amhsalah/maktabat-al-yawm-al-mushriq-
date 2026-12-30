@@ -145,36 +145,56 @@ export default function App() {
         </div>
       </header>
 
-      <section id="top" className="relative overflow-hidden bg-gradient-to-bl from-[#0B192E] via-[#132A4A] to-[#1D3E6B] text-white py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
+      <section
+        id="top"
+        className="relative overflow-hidden hero-morning-bg text-white py-14 sm:py-20"
+      >
+        <div aria-hidden="true" className="hero-stationery-pattern" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0B192E]/75 via-[#132A4A]/45 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-glow-orb pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#D49B35]/20 blur-3xl"
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D49B35]/15 border border-[#D49B35]/40 text-[#F0C76B] text-xs font-bold">
-              <Sparkles className="w-4 h-4" /> متجر متكامل للقرطاسية والكتب والطباعة
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D49B35]/15 border border-[#D49B35]/45 text-[#F0C76B] text-xs font-bold backdrop-blur-sm">
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>متجر متكامل للقرطاسية والكتب والطباعة • {BRAND_CONFIG.city}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-black leading-tight">
               كل مستلزمات الطلاب والمكاتب في <span className="text-[#F0C76B]">مكان واحد</span>
             </h1>
             <p className="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
-              تشكيلة أصلية من فابر كاستل، روكو، يوني بول، كانسون، وHP مع باقات جاهزة وخدمة طباعة وتغليف سريعة في المدينة المنورة.
+              تشكيلة أصلية من فابر كاستل، روكو، يوني بول، كانسون، وHP مع باقات جاهزة وخدمة طباعة وتغليف سريعة في {BRAND_CONFIG.city}.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <a href="#productsSection" className="px-6 py-3.5 rounded-xl bg-gradient-to-l from-[#D49B35] to-[#F0C76B] text-[#0B192E] font-extrabold shadow-lg hover:-translate-y-0.5 transition">
+              <a
+                href="#productsSection"
+                className="cta-shimmer px-6 py-3.5 rounded-xl bg-gradient-to-l from-[#D49B35] to-[#F0C76B] text-[#0B192E] font-extrabold shadow-lg hover:-translate-y-0.5 transition"
+              >
                 تصفح المنتجات
               </a>
-              <a href="#printSection" className="px-6 py-3.5 rounded-xl bg-white/10 border border-white/25 font-bold hover:bg-white/15 transition">
+              <a
+                href="#printSection"
+                className="px-6 py-3.5 rounded-xl bg-white/10 border border-white/25 font-bold hover:bg-white/15 hover:border-[#D49B35]/60 transition backdrop-blur-sm"
+              >
                 حاسبة الطباعة
               </a>
             </div>
             <div className="grid grid-cols-3 gap-3 pt-4 max-w-lg">
-              <div className="bg-white/5 border border-[#D49B35]/30 rounded-2xl p-3 text-center">
+              <div className="bg-[#0B192E]/65 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
                 <div className="text-xl font-black text-[#F0C76B]">+450</div>
                 <div className="text-xs text-slate-300">صنف قرطاسية</div>
               </div>
-              <div className="bg-white/5 border border-[#D49B35]/30 rounded-2xl p-3 text-center">
+              <div className="bg-[#0B192E]/65 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
                 <div className="text-xl font-black text-[#F0C76B]">15 د</div>
                 <div className="text-xs text-slate-300">تجهيز الطباعة</div>
               </div>
-              <div className="bg-white/5 border border-[#D49B35]/30 rounded-2xl p-3 text-center">
+              <div className="bg-[#0B192E]/65 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
                 <div className="text-xl font-black text-[#F0C76B]">100%</div>
                 <div className="text-xs text-slate-300">أصناف أصلية</div>
               </div>
@@ -182,13 +202,21 @@ export default function App() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="animate-float-slow bg-white text-[#132A4A] rounded-3xl p-6 border-2 border-[#D49B35] shadow-2xl max-w-sm mx-auto text-center space-y-4">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[#B67E1E]">بطاقة الكاونتر الذكية</div>
+            <div className="animate-float-slow bg-[#F6EFE2] text-[#132A4A] rounded-3xl p-6 border-2 border-[#D49B35] shadow-[0_20px_50px_rgba(0,0,0,0.4)] max-w-sm mx-auto text-center space-y-4">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#9A6712]">بطاقة الكاونتر الذكية</div>
               <div className="w-44 h-44 mx-auto rounded-2xl border-4 border-[#132A4A] p-3 bg-white flex items-center justify-center">
-                <div className="w-full h-full qr-pattern rounded-lg opacity-90" />
+                <div className="w-full h-full qr-pattern rounded-lg opacity-95" />
               </div>
               <div className="font-black text-lg">امسح الباركود لفتح المتجر</div>
-              <p className="text-xs text-slate-500">اطلب الباقات أو أرسل ملفات الطباعة مباشرة عبر واتساب</p>
+              <p className="text-xs text-slate-600">اطلب الباقات أو أرسل ملفات الطباعة مباشرة عبر واتساب</p>
+              <a
+                href={`https://wa.me/${BRAND_CONFIG.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-[#132A4A] text-[#F0C76B] text-xs font-extrabold hover:bg-[#0B192E] transition"
+              >
+                إرسال ملف طباعة سريع
+              </a>
             </div>
           </div>
         </div>
