@@ -44,7 +44,7 @@ const CATEGORIES: CategoryKey[] = [
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'basket',
-    durationMs: 5500,
+    durationMs: 6000,
     badge: 'سلة العودة الدراسية • المدينة المنورة',
     title: 'كل مستلزماتك في عربة واحدة',
     highlight: 'بأصالة وجودة',
@@ -55,7 +55,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'pens',
-    durationMs: 6000,
+    durationMs: 6500,
     badge: 'أقلام وألوان يومية',
     title: 'كتابة سلسة وتنظيم',
     highlight: 'يفرق في يومك',
@@ -66,7 +66,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'shelves',
-    durationMs: 6500,
+    durationMs: 7000,
     badge: 'أرفف الكتب والدفاتر',
     title: 'مكتبة متكاملة للكتب',
     highlight: 'والإصدارات المميزة',
@@ -77,7 +77,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'notes',
-    durationMs: 7000,
+    durationMs: 8000,
     badge: 'تصاميم عصرية للدفاتر',
     title: 'دفاتر ملاحظات بطابع',
     highlight: 'مختلف ومبهج',
@@ -111,7 +111,7 @@ export default function App() {
 
   useEffect(() => {
     if (slidePaused || cartOpen || quickProduct) return;
-    const currentDuration = HERO_SLIDES[activeSlide]?.durationMs ?? 6000;
+    const currentDuration = HERO_SLIDES[activeSlide]?.durationMs ?? 7000;
     const timer = window.setTimeout(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, currentDuration);
@@ -224,7 +224,7 @@ export default function App() {
         onMouseLeave={() => setSlidePaused(false)}
         className="relative overflow-hidden hero-morning-bg text-white py-14 sm:py-20"
       >
-        {/* صور السلايدر بوضوح أعلى مع انتقال Crossfade + Ken Burns */}
+        {/* صور السلايدر بانتقال تلاشي هادئ بدون زوم أو تكبير */}
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeSlide;
           return (
@@ -232,8 +232,8 @@ export default function App() {
               key={slide.id}
               aria-hidden="true"
               style={{ backgroundImage: `url('${slide.image}')` }}
-              className={`absolute inset-0 bg-cover bg-center contrast-105 brightness-105 transition-opacity duration-1000 ease-out ${
-                isActive ? 'opacity-65 hero-ken-burns' : 'opacity-0 scale-105'
+              className={`absolute inset-0 bg-cover bg-center contrast-105 brightness-105 transition-opacity duration-1000 ease-in-out ${
+                isActive ? 'opacity-65' : 'opacity-0'
               }`}
             />
           );
