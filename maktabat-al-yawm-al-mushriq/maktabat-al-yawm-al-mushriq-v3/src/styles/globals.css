@@ -277,3 +277,39 @@ svg {
     transform: none !important;
   }
 }
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes heroTextReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 6.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-text-reveal {
+  animation: heroTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ken-burns,
+  .hero-text-reveal {
+    animation: none !important;
+    transform: none !important;
+  }
+}
