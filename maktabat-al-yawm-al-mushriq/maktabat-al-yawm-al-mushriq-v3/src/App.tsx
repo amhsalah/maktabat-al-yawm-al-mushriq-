@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Search, ShoppingCart, Printer, QrCode, Sparkles, Truck, ShieldCheck,
   X, Plus, Minus, Send, PhoneCall, MapPin, CheckCircle2
@@ -17,6 +17,18 @@ interface CartEntry {
   qty: number;
 }
 
+interface HeroSlide {
+  id: string;
+  durationMs: number;
+  badge: string;
+  title: string;
+  highlight: string;
+  description: string;
+  image: string;
+  ctaText: string;
+  ctaHref: string;
+}
+
 const CATEGORIES: CategoryKey[] = [
   'الكل',
   'الأدوات المدرسية',
@@ -29,6 +41,53 @@ const CATEGORIES: CategoryKey[] = [
   'عروض التوفير',
 ];
 
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'basket',
+    durationMs: 4000,
+    badge: 'سلة العودة الدراسية • المدينة المنورة',
+    title: 'كل مستلزماتك في عربة واحدة',
+    highlight: 'بأصالة وجودة',
+    description: 'دفاتر، أقلام، حاسبات، وأدوات هندسية مختارة بعناية للطلاب والمكاتب.',
+    image: '/assets/hero-basket.jpg',
+    ctaText: 'تصفح المنتجات',
+    ctaHref: '#productsSection',
+  },
+  {
+    id: 'pens',
+    durationMs: 4000,
+    badge: 'أقلام وألوان يومية',
+    title: 'كتابة سلسة وتنظيم',
+    highlight: 'يفرق في يومك',
+    description: 'تشكيلة واسعة من الأقلام الملونة، أقلام التحديد، وأدوات المكتب العملية.',
+    image: '/assets/hero-pens.jpg',
+    ctaText: 'اكتشف الأدوات',
+    ctaHref: '#productsSection',
+  },
+  {
+    id: 'shelves',
+    durationMs: 4500,
+    badge: 'أرفف الكتب والدفاتر',
+    title: 'مكتبة متكاملة للكتب',
+    highlight: 'والإصدارات المميزة',
+    description: 'تنسيق واضح وألوان متعددة تسهل عليك اختيار المراجع والدفاتر المناسبة.',
+    image: '/assets/hero-shelves.jpg',
+    ctaText: 'حاسبة الطباعة',
+    ctaHref: '#printSection',
+  },
+  {
+    id: 'notes',
+    durationMs: 5000,
+    badge: 'تصاميم عصرية للدفاتر',
+    title: 'دفاتر ملاحظات بطابع',
+    highlight: 'مختلف ومبهج',
+    description: 'دفاتر يوميات وملاحظات بتصاميم متنوعة مثالية للهدايا والباقات الجاهزة.',
+    image: '/assets/hero-notes.jpg',
+    ctaText: 'استعرض الباقات',
+    ctaHref: '#bundlesSection',
+  },
+];
+
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryKey>('الكل');
   const [activeTag, setActiveTag] = useState<'all' | 'bestseller' | 'new' | 'deal'>('all');
@@ -39,6 +98,9 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [quickProduct, setQuickProduct] = useState<Product | null>(null);
 
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [slidePaused, setSlidePaused] = useState(false);
+
   const [pages, setPages] = useState(25);
   const [copies, setCopies] = useState(1);
   const [colorMode, setColorMode] = useState<'bw' | 'color'>('bw');
@@ -46,6 +108,17 @@ export default function App() {
 
   const [orgCount, setOrgCount] = useState(35);
   const [orgRate, setOrgRate] = useState(110);
+
+  useEffect(() => {
+    if (slidePaused || cartOpen || quickProduct) return;
+    const currentDuration = HERO_SLIDES[activeSlide]?.durationMs ?? 4000;
+    const timer = window.setTimeout(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, currentDuration);
+    return () => window.clearTimeout(timer);
+  }, [activeSlide, slidePaused, cartOpen, quickProduct]);
+
+  const currentSlide = HERO_SLIDES[activeSlide];
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((p) => {
@@ -147,12 +220,29 @@ export default function App() {
 
       <section
         id="top"
+        onMouseEnter={() => setSlidePaused(true)}
+        onMouseLeave={() => setSlidePaused(false)}
         className="relative overflow-hidden hero-morning-bg text-white py-14 sm:py-20"
       >
-        <div aria-hidden="true" className="hero-stationery-pattern" />
+        {/* صور السلايدر مع انتقال Crossfade + Ken Burns */}
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === activeSlide;
+          return (
+            <div
+              key={slide.id}
+              aria-hidden="true"
+              style={{ backgroundImage: `url('${slide.image}')` }}
+              className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-out ${
+                isActive ? 'opacity-40 hero-ken-burns' : 'opacity-0 scale-105'
+              }`}
+            />
+          );
+        })}
+
+        {/* طبقة كحلية تحفظ وضوح النصوص وهوية المتجر */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0B192E]/75 via-[#132A4A]/45 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0B192E]/90 via-[#132A4A]/75 to-[#0B192E]/65"
         />
         <div
           aria-hidden="true"
@@ -160,23 +250,26 @@ export default function App() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
+          <div key={currentSlide.id} className="lg:col-span-7 space-y-5 hero-text-reveal">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D49B35]/15 border border-[#D49B35]/45 text-[#F0C76B] text-xs font-bold backdrop-blur-sm">
               <Sparkles className="w-4 h-4 shrink-0" />
-              <span>متجر متكامل للقرطاسية والكتب والطباعة • {BRAND_CONFIG.city}</span>
+              <span>{currentSlide.badge}</span>
             </div>
+
             <h1 className="text-3xl sm:text-5xl font-black leading-tight">
-              كل مستلزمات الطلاب والمكاتب في <span className="text-[#F0C76B]">مكان واحد</span>
+              {currentSlide.title} <span className="text-[#F0C76B]">{currentSlide.highlight}</span>
             </h1>
+
             <p className="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
-              تشكيلة أصلية من فابر كاستل، روكو، يوني بول، كانسون، وHP مع باقات جاهزة وخدمة طباعة وتغليف سريعة في {BRAND_CONFIG.city}.
+              {currentSlide.description}
             </p>
+
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href="#productsSection"
+                href={currentSlide.ctaHref}
                 className="cta-shimmer px-6 py-3.5 rounded-xl bg-gradient-to-l from-[#D49B35] to-[#F0C76B] text-[#0B192E] font-extrabold shadow-lg hover:-translate-y-0.5 transition"
               >
-                تصفح المنتجات
+                {currentSlide.ctaText}
               </a>
               <a
                 href="#printSection"
@@ -185,16 +278,41 @@ export default function App() {
                 حاسبة الطباعة
               </a>
             </div>
-            <div className="grid grid-cols-3 gap-3 pt-4 max-w-lg">
-              <div className="bg-[#0B192E]/65 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
+
+            {/* مؤشرات التنقل + إيقاف مؤقت */}
+            <div className="flex items-center gap-3 pt-2">
+              <div className="flex items-center gap-2">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`الانتقال إلى الشريحة ${idx + 1}`}
+                    className={`h-2.5 rounded-full transition-all ${
+                      idx === activeSlide ? 'w-8 bg-[#F0C76B]' : 'w-2.5 bg-white/35 hover:bg-white/60'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSlidePaused((p) => !p)}
+                className="text-xs text-slate-300 hover:text-[#F0C76B] transition"
+              >
+                {slidePaused ? 'تشغيل' : 'إيقاف مؤقت'}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 pt-3 max-w-lg">
+              <div className="bg-[#0B192E]/70 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
                 <div className="text-xl font-black text-[#F0C76B]">+450</div>
                 <div className="text-xs text-slate-300">صنف قرطاسية</div>
               </div>
-              <div className="bg-[#0B192E]/65 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
+              <div className="bg-[#0B192E]/70 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
                 <div className="text-xl font-black text-[#F0C76B]">15 د</div>
                 <div className="text-xs text-slate-300">تجهيز الطباعة</div>
               </div>
-              <div className="bg-[#0B192E]/65 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
+              <div className="bg-[#0B192E]/70 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
                 <div className="text-xl font-black text-[#F0C76B]">100%</div>
                 <div className="text-xs text-slate-300">أصناف أصلية</div>
               </div>
