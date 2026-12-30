@@ -16,7 +16,7 @@ export const BrandLogo: React.FC<LogoProps> = ({ compact = false, light = true }
             src="./assets/logo.png"
             alt="شعار مكتبة اليوم المشرق"
             onError={() => setImgError(true)}
-            className="h-full w-auto max-w-[140px] object-contain drop-shadow-[0_4px_14px_rgba(240,199,107,0.35)]"
+            className="h-full w-auto max-w-[150px] object-contain drop-shadow-[0_0_12px_rgba(240,199,107,0.75)] drop-shadow-[0_0_22px_rgba(255,255,255,0.45)]"
           />
         ) : (
           <svg viewBox="0 0 64 64" className="w-12 h-12" width="48" height="48" aria-hidden="true">
