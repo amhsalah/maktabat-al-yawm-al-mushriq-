@@ -1,0 +1,31 @@
+import React from 'react';
+
+interface LogoProps {
+  compact?: boolean;
+  light?: boolean;
+}
+
+export const BrandLogo: React.FC<LogoProps> = ({ compact = false, light = true }) => {
+  return (
+    <div className="flex items-center gap-3 select-none">
+      <div className="relative w-11 h-11 rounded-2xl bg-[#0B192E] border border-[#D49B35]/60 flex items-center justify-center shadow-lg shrink-0">
+        <svg viewBox="0 0 64 64" className="w-7 h-7" width="28" height="28" aria-hidden="true">
+          <path d="M12 48 C22 40, 32 40, 32 48 C32 40, 42 40, 52 48" fill="none" stroke="#F0C76B" strokeWidth="3" strokeLinecap="round" />
+          <path d="M32 10 L32 44" stroke="#D49B35" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M26 36 L32 48 L38 36 Z" fill="#F0C76B" />
+          <circle cx="32" cy="14" r="4" fill="#F0C76B" />
+        </svg>
+      </div>
+      {!compact && (
+        <div className="leading-tight text-right">
+          <div className={`font-extrabold text-base sm:text-lg ${light ? 'text-white' : 'text-[#132A4A]'}`}>
+            اليوم المشرق
+          </div>
+          <div className="text-[11px] font-semibold text-[#D49B35]">
+            مكتبة وقرطاسية • المدينة المنورة
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
