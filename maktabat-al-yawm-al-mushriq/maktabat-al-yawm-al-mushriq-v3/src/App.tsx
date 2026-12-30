@@ -44,7 +44,7 @@ const CATEGORIES: CategoryKey[] = [
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'basket',
-    durationMs: 4000,
+    durationMs: 5500,
     badge: 'سلة العودة الدراسية • المدينة المنورة',
     title: 'كل مستلزماتك في عربة واحدة',
     highlight: 'بأصالة وجودة',
@@ -55,7 +55,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'pens',
-    durationMs: 4000,
+    durationMs: 6000,
     badge: 'أقلام وألوان يومية',
     title: 'كتابة سلسة وتنظيم',
     highlight: 'يفرق في يومك',
@@ -66,7 +66,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'shelves',
-    durationMs: 4500,
+    durationMs: 6500,
     badge: 'أرفف الكتب والدفاتر',
     title: 'مكتبة متكاملة للكتب',
     highlight: 'والإصدارات المميزة',
@@ -77,7 +77,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'notes',
-    durationMs: 5000,
+    durationMs: 7000,
     badge: 'تصاميم عصرية للدفاتر',
     title: 'دفاتر ملاحظات بطابع',
     highlight: 'مختلف ومبهج',
@@ -111,7 +111,7 @@ export default function App() {
 
   useEffect(() => {
     if (slidePaused || cartOpen || quickProduct) return;
-    const currentDuration = HERO_SLIDES[activeSlide]?.durationMs ?? 4000;
+    const currentDuration = HERO_SLIDES[activeSlide]?.durationMs ?? 6000;
     const timer = window.setTimeout(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, currentDuration);
@@ -224,7 +224,7 @@ export default function App() {
         onMouseLeave={() => setSlidePaused(false)}
         className="relative overflow-hidden hero-morning-bg text-white py-14 sm:py-20"
       >
-        {/* صور السلايدر مع انتقال Crossfade + Ken Burns */}
+        {/* صور السلايدر بوضوح أعلى مع انتقال Crossfade + Ken Burns */}
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeSlide;
           return (
@@ -232,35 +232,35 @@ export default function App() {
               key={slide.id}
               aria-hidden="true"
               style={{ backgroundImage: `url('${slide.image}')` }}
-              className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-out ${
-                isActive ? 'opacity-40 hero-ken-burns' : 'opacity-0 scale-105'
+              className={`absolute inset-0 bg-cover bg-center contrast-105 brightness-105 transition-opacity duration-1000 ease-out ${
+                isActive ? 'opacity-65 hero-ken-burns' : 'opacity-0 scale-105'
               }`}
             />
           );
         })}
 
-        {/* طبقة كحلية تحفظ وضوح النصوص وهوية المتجر */}
+        {/* تدرج كحلي متوازن: يحفظ وضوح النصوص دون طمس الصورة */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0B192E]/90 via-[#132A4A]/75 to-[#0B192E]/65"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0B192E]/80 via-[#132A4A]/45 to-[#0B192E]/30"
         />
         <div
           aria-hidden="true"
-          className="hero-glow-orb pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#D49B35]/20 blur-3xl"
+          className="hero-glow-orb pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#D49B35]/15 blur-3xl"
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
           <div key={currentSlide.id} className="lg:col-span-7 space-y-5 hero-text-reveal">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D49B35]/15 border border-[#D49B35]/45 text-[#F0C76B] text-xs font-bold backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B192E]/75 border border-[#D49B35]/55 text-[#F0C76B] text-xs font-bold backdrop-blur-sm">
               <Sparkles className="w-4 h-4 shrink-0" />
               <span>{currentSlide.badge}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-black leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
               {currentSlide.title} <span className="text-[#F0C76B]">{currentSlide.highlight}</span>
             </h1>
 
-            <p className="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+            <p className="text-slate-100 text-base sm:text-lg max-w-2xl leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
               {currentSlide.description}
             </p>
 
@@ -273,7 +273,7 @@ export default function App() {
               </a>
               <a
                 href="#printSection"
-                className="px-6 py-3.5 rounded-xl bg-white/10 border border-white/25 font-bold hover:bg-white/15 hover:border-[#D49B35]/60 transition backdrop-blur-sm"
+                className="px-6 py-3.5 rounded-xl bg-[#0B192E]/70 border border-white/30 font-bold hover:bg-[#0B192E]/85 hover:border-[#D49B35]/65 transition backdrop-blur-sm"
               >
                 حاسبة الطباعة
               </a>
@@ -289,7 +289,7 @@ export default function App() {
                     onClick={() => setActiveSlide(idx)}
                     aria-label={`الانتقال إلى الشريحة ${idx + 1}`}
                     className={`h-2.5 rounded-full transition-all ${
-                      idx === activeSlide ? 'w-8 bg-[#F0C76B]' : 'w-2.5 bg-white/35 hover:bg-white/60'
+                      idx === activeSlide ? 'w-8 bg-[#F0C76B]' : 'w-2.5 bg-white/45 hover:bg-white/75'
                     }`}
                   />
                 ))}
@@ -297,30 +297,30 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSlidePaused((p) => !p)}
-                className="text-xs text-slate-300 hover:text-[#F0C76B] transition"
+                className="text-xs text-slate-200 hover:text-[#F0C76B] transition drop-shadow"
               >
                 {slidePaused ? 'تشغيل' : 'إيقاف مؤقت'}
               </button>
             </div>
 
             <div className="grid grid-cols-3 gap-3 pt-3 max-w-lg">
-              <div className="bg-[#0B192E]/70 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
+              <div className="bg-[#0B192E]/75 border border-[#D49B35]/40 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
                 <div className="text-xl font-black text-[#F0C76B]">+450</div>
-                <div className="text-xs text-slate-300">صنف قرطاسية</div>
+                <div className="text-xs text-slate-200">صنف قرطاسية</div>
               </div>
-              <div className="bg-[#0B192E]/70 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
+              <div className="bg-[#0B192E]/75 border border-[#D49B35]/40 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
                 <div className="text-xl font-black text-[#F0C76B]">15 د</div>
-                <div className="text-xs text-slate-300">تجهيز الطباعة</div>
+                <div className="text-xs text-slate-200">تجهيز الطباعة</div>
               </div>
-              <div className="bg-[#0B192E]/70 border border-[#D49B35]/35 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
+              <div className="bg-[#0B192E]/75 border border-[#D49B35]/40 rounded-2xl p-3 text-center backdrop-blur-sm hover:border-[#F0C76B]/75 transition">
                 <div className="text-xl font-black text-[#F0C76B]">100%</div>
-                <div className="text-xs text-slate-300">أصناف أصلية</div>
+                <div className="text-xs text-slate-200">أصناف أصلية</div>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="animate-float-slow bg-[#F6EFE2] text-[#132A4A] rounded-3xl p-6 border-2 border-[#D49B35] shadow-[0_20px_50px_rgba(0,0,0,0.4)] max-w-sm mx-auto text-center space-y-4">
+            <div className="animate-float-slow bg-[#F6EFE2] text-[#132A4A] rounded-3xl p-6 border-2 border-[#D49B35] shadow-[0_20px_50px_rgba(0,0,0,0.45)] max-w-sm mx-auto text-center space-y-4">
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#9A6712]">بطاقة الكاونتر الذكية</div>
               <div className="w-44 h-44 mx-auto rounded-2xl border-4 border-[#132A4A] p-3 bg-white flex items-center justify-center">
                 <div className="w-full h-full qr-pattern rounded-lg opacity-95" />
