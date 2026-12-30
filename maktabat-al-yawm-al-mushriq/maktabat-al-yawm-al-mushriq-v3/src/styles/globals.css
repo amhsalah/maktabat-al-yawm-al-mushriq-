@@ -177,3 +177,103 @@ svg {
     opacity: 1 !important;
   }
 }
+/* ===== Hero Stationery Motion & Lighting ===== */
+@keyframes heroGradientDrift {
+  0%, 100% {
+    background-position: 0% 25%, 50% 50%;
+  }
+  50% {
+    background-position: 100% 75%, 50% 50%;
+  }
+}
+
+@keyframes stationeryPatternDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-96px, -96px, 0);
+  }
+}
+
+@keyframes heroGlowBreath {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ctaShimmerSweep {
+  0% {
+    transform: translateX(140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(-220%) skewX(-18deg);
+  }
+}
+
+.hero-morning-bg {
+  background-color: #0b192e;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(240, 199, 107, 0.16), transparent 42%),
+    linear-gradient(135deg, #0b192e 0%, #132a4a 55%, #1d3e6b 100%);
+  background-size: 165% 165%, 100% 100%;
+  animation: heroGradientDrift 20s ease-in-out infinite;
+}
+
+.hero-stationery-pattern {
+  position: absolute;
+  inset: -120px;
+  pointer-events: none;
+  opacity: 0.14;
+  background-repeat: repeat;
+  background-size: 192px 192px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192' fill='none'%3E%3Cg stroke='%23F0C76B' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Pencil --%3E%3Cpath d='M24 54 L46 32 L54 40 L32 62 L21 65 Z'/%3E%3Cpath d='M44 34 L52 42'/%3E%3C!-- Open Book --%3E%3Cpath d='M92 44 C102 38, 112 38, 118 44 C124 38, 134 38, 144 44 V72 C134 67, 124 67, 118 72 C112 67, 102 67, 92 72 Z'/%3E%3Cpath d='M118 44 V72'/%3E%3C!-- Ruler --%3E%3Crect x='26' y='128' width='52' height='14' rx='2' transform='rotate(-18 26 128)'/%3E%3Cpath d='M38 124 L41 131 M48 121 L51 128 M58 118 L61 125 M68 115 L71 122'/%3E%3C!-- Compass --%3E%3Ccircle cx='134' cy='122' r='4'/%3E%3Cpath d='M134 126 L120 160 M134 126 L148 160 M125 147 H143'/%3E%3C!-- Sparkle --%3E%3Cpath d='M164 34 L167 42 L175 45 L167 48 L164 56 L161 48 L153 45 L161 42 Z'/%3E%3C/g%3E%3C/svg%3E");
+  animation: stationeryPatternDrift 34s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse at 65% 45%, rgba(0, 0, 0, 0.92) 25%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: radial-gradient(ellipse at 65% 45%, rgba(0, 0, 0, 0.92) 25%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.hero-glow-orb {
+  animation: heroGlowBreath 8s ease-in-out infinite;
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  transform: translateX(140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.cta-shimmer:hover::after {
+  animation: ctaShimmerSweep 0.85s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-morning-bg,
+  .hero-stationery-pattern,
+  .hero-glow-orb,
+  .cta-shimmer::after {
+    animation: none !important;
+    transform: none !important;
+  }
+}
